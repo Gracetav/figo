@@ -1,0 +1,578 @@
+:root {
+  --sidebar-width: 272px;
+  --app-bg: #f1f5f9;
+  --app-surface: #ffffff;
+  --app-border: rgba(15, 23, 42, 0.08);
+  --app-accent: #0f172a;
+  --app-muted: #64748b;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: var(--app-bg);
+  color: #0f172a;
+}
+
+body:not(.login-page) {
+  background-color: #eef2f7;
+  background-image:
+    radial-gradient(ellipse 120% 80% at 100% 0%, rgba(59, 130, 246, 0.06), transparent 45%),
+    radial-gradient(ellipse 80% 60% at 0% 100%, rgba(16, 185, 129, 0.05), transparent 40%);
+}
+
+/* ---------- Halaman login ---------- */
+body.login-page {
+  background: #0b1220;
+  min-height: 100vh;
+}
+
+.login-page-inner {
+  z-index: 0;
+}
+
+.login-page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 10%, rgba(59, 130, 246, 0.22), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 85% 90%, rgba(16, 185, 129, 0.14), transparent 50%),
+    linear-gradient(165deg, #0f172a 0%, #111827 45%, #0b1220 100%);
+}
+
+.login-page-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.login-page-mark {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.login-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.login-card {
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(8px);
+}
+
+.login-input-group .input-group-text {
+  border-radius: 0.65rem 0 0 0.65rem;
+  padding-left: 1rem;
+}
+
+.login-input-group .form-control {
+  border-radius: 0 0.65rem 0.65rem 0;
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+}
+
+.login-input-group:focus-within .input-group-text,
+.login-input-group:focus-within .form-control {
+  border-color: rgba(15, 23, 42, 0.35);
+  box-shadow: none;
+}
+
+.login-input-group .form-control:focus {
+  border-color: #0f172a;
+  box-shadow: 0 0 0 0.2rem rgba(15, 23, 42, 0.08);
+}
+
+.btn-login {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border: none;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-login:hover {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.3);
+}
+
+.btn-login:active {
+  transform: translateY(0);
+}
+
+.login-letter-spacing {
+  letter-spacing: 0.12em;
+}
+
+.global-flash {
+  transition: opacity 0.32s ease, transform 0.32s ease;
+}
+
+/* ---------- Layout aplikasi (admin / customer) ---------- */
+.app-shell {
+  min-height: 100vh;
+}
+
+.app-navbar {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(10px);
+  border-color: var(--app-border) !important;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.06);
+  z-index: 1030;
+}
+
+.app-navbar .navbar-brand {
+  font-size: 1.05rem;
+  color: var(--app-accent) !important;
+}
+
+.navbar-brand-icon {
+  width: 2rem;
+  height: 2rem;
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  color: #fff;
+}
+
+.btn-menu {
+  border: 1px solid var(--app-border);
+  background: #fff;
+  color: var(--app-accent);
+  padding: 0.45rem 0.65rem;
+}
+
+.btn-menu:hover {
+  background: #f8fafc;
+}
+
+.app-role-badge {
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid var(--app-border);
+}
+
+.app-offcanvas {
+  max-width: min(320px, 92vw);
+}
+
+.app-offcanvas-link {
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.85rem;
+  color: #334155;
+  font-weight: 500;
+}
+
+.app-offcanvas-link:hover {
+  background: #f1f5f9;
+}
+
+.app-offcanvas-link.active {
+  background: #0f172a;
+  color: #fff !important;
+}
+
+.sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  padding: 1.25rem 0.75rem 1.5rem;
+  background: linear-gradient(180deg, #0f172a 0%, #111827 50%, #0b1220 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 4px 0 24px rgba(15, 23, 42, 0.12);
+}
+
+.sidebar-logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.sidebar .nav-link {
+  color: rgba(255, 255, 255, 0.85);
+  border-radius: 0.5rem;
+  padding: 0.55rem 0.85rem;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.sidebar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.sidebar .nav-link.active {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  box-shadow: inset 3px 0 0 #38bdf8;
+}
+
+.sidebar .nav-link-logout {
+  color: rgba(252, 165, 165, 0.95);
+}
+
+.sidebar .nav-link-logout:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fecaca;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.content .container {
+  max-width: 1140px;
+}
+
+/* Judul halaman umum */
+.content .h4,
+.content h1.h4 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+.content .text-secondary.small {
+  color: var(--app-muted) !important;
+}
+
+/* Kartu */
+.content .card {
+  border: 1px solid var(--app-border);
+  border-radius: 1rem;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+}
+
+.content .card.border-0 {
+  border: 1px solid var(--app-border) !important;
+}
+
+.card-stat {
+  border: 1px solid var(--app-border) !important;
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  overflow: hidden;
+}
+
+.card-stat:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.1);
+}
+
+.card-stat .card-body {
+  padding: 1.15rem 1.25rem;
+}
+
+.card-stat .text-secondary.small {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.card-stat .h3 {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.content .row.g-3 > .col:nth-child(4n + 1) .card-stat {
+  border-top: 3px solid #3b82f6 !important;
+}
+
+.content .row.g-3 > .col:nth-child(4n + 2) .card-stat {
+  border-top: 3px solid #10b981 !important;
+}
+
+.content .row.g-3 > .col:nth-child(4n + 3) .card-stat {
+  border-top: 3px solid #f59e0b !important;
+}
+
+.content .row.g-3 > .col:nth-child(4n + 4) .card-stat {
+  border-top: 3px solid #8b5cf6 !important;
+}
+
+/* Tabel */
+.content .table {
+  --bs-table-hover-bg: rgba(241, 245, 249, 0.65);
+  margin-bottom: 0;
+}
+
+.content .table thead th {
+  white-space: nowrap;
+  background: #f8fafc;
+  color: var(--app-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #e2e8f0;
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+}
+
+.content .table tbody td {
+  vertical-align: middle;
+  border-color: #f1f5f9;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.content .table-responsive {
+  border-radius: 0.65rem;
+  border: 1px solid var(--app-border);
+  overflow: hidden;
+}
+
+.content .card .table-responsive {
+  border: none;
+  border-radius: 0;
+}
+
+/* Form */
+.content .form-control,
+.content .form-select {
+  border-radius: 0.5rem;
+  border-color: #e2e8f0;
+}
+
+.content .form-control:focus,
+.content .form-select:focus {
+  border-color: #94a3b8;
+  box-shadow: 0 0 0 0.2rem rgba(15, 23, 42, 0.06);
+}
+
+/* Tombol utama */
+.content .btn-dark {
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  border: none;
+}
+
+.content .btn-dark:hover {
+  background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+}
+
+.content .btn-outline-dark:hover {
+  background: #0f172a;
+}
+
+/* Breadcrumb */
+.content .breadcrumb {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 0.65rem;
+  padding: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.content .breadcrumb-item a {
+  color: #3b82f6;
+  text-decoration: none;
+}
+
+.content .breadcrumb-item a:hover {
+  text-decoration: underline;
+}
+
+/* Kartu produk customer */
+.content .row.g-3 .card.shadow-sm {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.content .row.g-3 .card.shadow-sm:hover {
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1) !important;
+  transform: translateY(-2px);
+}
+
+.img-thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(0,0,0,0.08);
+  background: #fff;
+}
+
+.product-detail-img {
+  display: block;
+  max-width: 100%;
+  max-height: min(70vh, 520px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  margin: 0 auto;
+}
+
+.product-detail-image-wrapper {
+  min-height: min(70vh, 520px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  border: 1px solid #dee2e6;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.75rem 1.5rem rgba(15, 23, 42, 0.06);
+}
+
+.product-detail-placeholder {
+  min-height: min(70vh, 520px);
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+  background: #fff;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+/* ---------- Metode pembayaran (checkout ala marketplace) ---------- */
+.mp-pay-section {
+  margin-bottom: 0.25rem;
+}
+
+.mp-pay-cat {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  margin-bottom: 0.5rem;
+}
+
+.mp-pay-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mp-pay-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.mp-pay-option:hover {
+  border-color: #cbd5e1;
+  background: #fafafa;
+}
+
+.mp-pay-option-active {
+  border-color: #ee4d2d;
+  box-shadow: 0 0 0 1px rgba(238, 77, 45, 0.25);
+  background: #fffaf8;
+}
+
+.mp-pay-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.mp-pay-icon {
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1;
+}
+
+.mp-pay-bca { background: linear-gradient(135deg, #005caa, #003d7a); }
+.mp-pay-mandiri { background: linear-gradient(135deg, #ffd500, #e6a800); color: #1a1a1a !important; }
+.mp-pay-bni { background: linear-gradient(135deg, #ff6b00, #e55a00); }
+.mp-pay-bank { background: linear-gradient(135deg, #334155, #1e293b); }
+.mp-pay-ovo { background: linear-gradient(135deg, #4c3494, #392272); }
+.mp-pay-gopay { background: linear-gradient(135deg, #00aed6, #0088a8); }
+.mp-pay-dana { background: linear-gradient(135deg, #118eea, #0d6ebd); }
+.mp-pay-spay { background: linear-gradient(135deg, #ee4d2d, #d73211); }
+.mp-pay-ewallet { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+.mp-pay-qris { background: linear-gradient(135deg, #059669, #047857); }
+.mp-pay-retail { background: linear-gradient(135deg, #dc2626, #b91c1c); }
+.mp-pay-cod { background: linear-gradient(135deg, #64748b, #475569); }
+.mp-pay-card { background: linear-gradient(135deg, #0f172a, #334155); }
+.mp-pay-other { background: linear-gradient(135deg, #94a3b8, #64748b); }
+
+.mp-pay-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.mp-pay-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.mp-pay-hint {
+  font-size: 0.75rem;
+  color: #64748b;
+  line-height: 1.35;
+}
+
+.mp-pay-check {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 999px;
+  border: 2px solid #e2e8f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.55rem;
+  font-weight: 800;
+  color: transparent;
+  margin-top: 0.15rem;
+}
+
+.mp-pay-option-active .mp-pay-check {
+  border-color: #ee4d2d;
+  background: #ee4d2d;
+  color: #fff;
+}
+
+/* Katalog: blok metode ringkas */
+.mp-pay-inline-hint {
+  font-size: 0.7rem;
+  color: #64748b;
+}
+
