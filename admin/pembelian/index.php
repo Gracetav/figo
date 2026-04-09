@@ -67,7 +67,14 @@ if ($search_status !== '') {
 }
 
 $whereSql = $where ? 'WHERE ' . implode(' AND ', $where) : '';
-$countSql = "SELECT COUNT(*) AS c FROM pembelian pb LEFT JOIN users u ON u.id = pb.user_id LEFT JOIN produk pr ON pr.kode_produk = pb.kode_produk LEFT JOIN metode_pembayaran mp ON mp.id = pb.metode_pembayaran_id $whereSql";
+$countSql = "SELECT COUNT(*) AS c FROM pembelian pb $whereSql";
+// Jika ada filter yang membutuhkan join (seperti customer atau produk), join baru ditambahkan di countSql.
+if ($search_customer !== '' || $search_produk !== '') {
+    $countSql = "SELECT COUNT(*) AS c FROM pembelian pb 
+                 LEFT JOIN users u ON u.id = pb.user_id 
+                 LEFT JOIN produk pr ON pr.kode_produk = pb.kode_produk 
+                 $whereSql";
+}
 $countStmt = db()->prepare($countSql);
 $countStmt->execute($params);
 $countRow = $countStmt->fetch();
@@ -149,7 +156,16 @@ require_once __DIR__ . '/../../includes/layout_top.php';
               </thead>
               <tbody>
               <?php if (!$rows): ?>
-                <tr><td colspan="9" class="text-center text-secondary">Belum ada transaksi.</td></tr>
+                <tr>
+                  <td colspan="9" class="text-center py-5">
+                    <div class="text-secondary mb-2">Belum ada transaksi pembelian yang ditemukan.</div>
+                    <?php if ($search_id || $search_customer || $search_produk || $search_status): ?>
+                      <div class="small">Mungkin karena filter pencarian aktif. <a href="index.php" class="text-decoration-none">Reset Pencarian</a></div>
+                    <?php else: ?>
+                      <div class="small text-danger">Data di tabel <code>pembelian</code> kosong. Silakan pastikan Anda sudah melakukan transaksi atau mengimpor data dari <code>database.sql</code>.</div>
+                    <?php endif; ?>
+                  </td>
+                </tr>
               <?php else: foreach ($rows as $r): ?>
                 <tr>
                   <td>#<?= (int)$r['id_pembelian'] ?></td>
